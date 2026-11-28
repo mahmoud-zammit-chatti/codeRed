@@ -98,7 +98,7 @@ public class IncidentServiceIntegrationTest {
                 .title("Test incident")
                 .type(Type.OTHER)
                 .location("test location")
-                .reportedBy("12345678")
+                // .reportedBy("12345678")
                 .build();
         var response = restTemplate.postForEntity("/api/incidents/create", request, IncidentResponseDTO.class);
         assertThat(response.getStatusCode().is2xxSuccessful()).isTrue();

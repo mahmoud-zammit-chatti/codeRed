@@ -16,7 +16,7 @@ public interface IncidentMapper {
     @Mapping(target = "severity", constant = "MEDIUM")
     @Mapping(target = "type", constant = "OTHER")
     @Mapping(target = "agentId", ignore = true)
-    @Mapping(target= "dispatchedUnitId", ignore = true)
+    @Mapping(target= "dispatchId", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "updatedAt", ignore = true)
     Incident toEntity(CreateIncidentRequestDTO request);

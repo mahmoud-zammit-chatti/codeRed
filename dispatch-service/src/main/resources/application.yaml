@@ -18,3 +18,15 @@ spring:
   jpa:
     hibernate:
       ddl-auto: validate
+  docker:
+    compose:
+      enabled: false
+
+  sql:
+    init:
+      mode: always
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    clean-disabled: false

@@ -29,7 +29,7 @@ public class Incident {
     private String location;
     private String reportedBy;
     private UUID agentId;
-    private UUID dispatchedUnitId;
+    private UUID dispatchId;
     private Instant createdAt;
     private Instant updatedAt;
 
