@@ -18,7 +18,7 @@
         </processorPath>
         <module name="incident-service" />
       </profile>
-      <profile name="Annotation profile for notification-service" enabled="true">
+      <profile name="Annotation profile for dispatch-service" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
@@ -27,13 +27,23 @@
         </processorPath>
         <module name="dispatch-service" />
         <module name="api-gateway" />
-        <module name="notification-service" />
         <module name="ai-service" />
+      </profile>
+      <profile name="Annotation profile for notification-service" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.46/lombok-1.18.46.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.46/lombok-1.18.46.jar" />
+        </processorPath>
+        <module name="notification-service" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
       <module name="codered-events" target="1.8" />
       <module name="codrered-events" target="1.8" />
+      <module name="discovery-service" target="21" />
       <module name="modules" target="25" />
     </bytecodeTargetLevel>
   </component>
@@ -41,6 +51,7 @@
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="ai-service" options="-parameters" />
       <module name="api-gateway" options="-parameters" />
+      <module name="discovery-service" options="-parameters" />
       <module name="dispatch-service" options="-parameters" />
       <module name="incident-service" options="-parameters" />
       <module name="notification-service" options="-parameters" />
