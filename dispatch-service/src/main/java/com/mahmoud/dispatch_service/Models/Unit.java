@@ -4,13 +4,15 @@ package com.mahmoud.dispatch_service.Models;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.util.UUID;
 
 @Entity
-@Data
+@Getter
+@Setter
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
@@ -19,14 +21,11 @@ public class Unit {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(nullable = false,unique = true)
-    private UUID incidentId;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "station_id", nullable = false)
+    private Station station;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "station_id")
-    private Station stationId;
-
-    @Column(nullable = false,unique = true)
+    @Column(nullable = false, unique = true)
     private String unitCode;
 
     @Enumerated(EnumType.STRING)
@@ -36,6 +35,4 @@ public class Unit {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private UnitStatus unitStatus;
-
-
 }
